@@ -9,6 +9,7 @@ public partial class FilestoreContext : DbContext
     public FilestoreContext(DbContextOptions<FilestoreContext> options)
         : base(options)
     {
+        Database.EnsureCreated();
     }
 
     public virtual DbSet<File> Files { get; set; }

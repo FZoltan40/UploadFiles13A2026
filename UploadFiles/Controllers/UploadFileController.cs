@@ -16,6 +16,8 @@ namespace UploadFiles.Controllers
         }
 
         [HttpPost("upload")]
+        [RequestSizeLimit(1_100_000_000)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 1_100_000_000)]
         public async Task<IActionResult> Upload(IFormFile formFile)
         {
             var up = await _uploadFile.UploadAsync(formFile);

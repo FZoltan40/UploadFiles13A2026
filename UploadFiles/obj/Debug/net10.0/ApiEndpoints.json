@@ -17,22 +17,6 @@
   },
   {
     "ContainingType": "UploadFiles.Controllers.UploadFileController",
-    "Method": "DownloadImage",
-    "RelativePath": "files/image",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Guid",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "UploadFiles.Controllers.UploadFileController",
     "Method": "Upload",
     "RelativePath": "files/upload",
     "HttpMethod": "POST",
