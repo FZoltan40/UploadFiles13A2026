@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using UploadFiles.Models;
+using UploadFiles.Services;
+using UploadFiles.Services.Interfaces;
 
 namespace UploadFiles
 {
@@ -11,12 +13,13 @@ namespace UploadFiles
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            builder.Services.AddDbContext<FilestoreContext>(options =>
+            builder.Services.AddDbContext<FilestoreContext>(options =>//DI listához történő hozzáadása
             {
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!);
             });
 
-            builder.Services.AddScoped<MemoryStream>();
+            builder.Services.AddScoped<MemoryStream>();//DI listához történő hozzáadása
+            builder.Services.AddScoped<IUploadFile, UploadFile>();//DI listához történő hozzáadása
 
             // Add services to the container.
 
