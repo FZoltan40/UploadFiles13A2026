@@ -16,6 +16,8 @@ namespace UploadFiles
                 options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!);
             });
 
+            builder.Services.AddScoped<MemoryStream>();
+
             // Add services to the container.
 
             builder.Services.AddControllers();
