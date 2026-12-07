@@ -31,14 +31,14 @@ namespace UploadFiles.Controllers
         [HttpGet("download")]
         public async Task<IActionResult> Download(Guid id)
         {
-            var download = await _uploadFile.DownloadAsync(id);
+            var download = await _uploadFile.DownloadAsync(id) as Models.File;
 
             if (download is null)
             {
                 return StatusCode(400, download);
             }
 
-            return StatusCode(200, download);
+            return File(download.FileData!, download.ContentType!, download.FileName);
         }
     }
 }
